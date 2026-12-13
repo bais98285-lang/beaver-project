@@ -44,7 +44,7 @@ h1, h2, p, figure { margin: 0; }
   color: #fff;
 }
 
-.hero__poster, .hero__video, .hero::after {
+.hero__poster, .hero__video {
   position: absolute;
   inset: 0;
   inline-size: 100%;
@@ -56,14 +56,6 @@ h1, h2, p, figure { margin: 0; }
 .hero__poster { z-index: -3; }
 .hero__video { z-index: -2; opacity: 0; }
 .hero__video.is-ready { opacity: 1; }
-
-.hero::after {
-  z-index: -1;
-  content: "";
-  background:
-    radial-gradient(ellipse 74% 25% at left 51%, rgb(0 0 0 / 24%) 0 38%, rgb(0 0 0 / 18%) 65%, transparent 100%),
-    radial-gradient(ellipse 75% 10% at left 6%, rgb(0 0 0 / 20%) 0 45%, transparent 100%);
-}
 
 .hero__location, .section-label {
   font-size: .6875rem;
