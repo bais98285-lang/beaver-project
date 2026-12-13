@@ -216,11 +216,6 @@ h1, h2, p, figure { margin: 0; }
   transform: translateX(1px);
 }
 
-.hero__motion {
-  inset: auto calc(var(--gutter) - 10px) 10px auto;
-  background: rgb(12 20 14 / 72%);
-}
-
 .sr-only {
   position: absolute;
   inline-size: 1px;

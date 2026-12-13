@@ -80,23 +80,16 @@ function setupBuild(figure) {
 function setupHero(video) {
   if (!video?.dataset.source) return;
 
-  const button = document.querySelector("[data-motion='hero']");
-  let userPaused = false;
-  let userRequestedMotion = false;
   let visible = false;
-  let failed = false;
 
   function prefersStatic() {
-    return (motionPreference.matches || navigator.connection?.saveData) && !userRequestedMotion;
+    return motionPreference.matches || navigator.connection?.saveData;
   }
 
   async function syncMotion() {
-    if (failed) return;
+    if (video.error) return;
 
-    const enabled = !userPaused && !prefersStatic();
-    updateButton(button, !enabled, "background video");
-
-    if (!enabled || !visible || document.hidden) {
+    if (prefersStatic() || !visible || document.hidden) {
       video.pause();
       if (prefersStatic()) video.classList.remove("is-ready");
       return;
@@ -109,40 +102,25 @@ function setupHero(video) {
 
     try {
       await video.play();
-    } catch (error) {
-      if (error.name === "AbortError" || failed) return;
-      userPaused = true;
-      updateButton(button, true, "background video");
+    } catch {
+      if (video.paused) video.classList.remove("is-ready");
     }
   }
 
   video.hidden = false;
-  button.hidden = false;
   video.addEventListener("playing", () => {
     if (!prefersStatic() && !video.paused) video.classList.add("is-ready");
   });
   video.addEventListener("error", () => {
-    failed = true;
     video.classList.remove("is-ready");
-    button.hidden = true;
   });
 
-  button.addEventListener("click", () => {
-    userPaused = !video.paused;
-    userRequestedMotion = !userPaused;
-    syncMotion();
-  });
-
-  motionPreference.addEventListener("change", () => {
-    userRequestedMotion = false;
-    syncMotion();
-  });
+  motionPreference.addEventListener("change", syncMotion);
   document.addEventListener("visibilitychange", syncMotion);
   watchVisibility(video, (isVisible) => {
     visible = isVisible;
     syncMotion();
   });
-  syncMotion();
 }
 
 document.querySelectorAll("[data-build]").forEach(setupBuild);
