@@ -60,7 +60,9 @@ h1, h2, p, figure { margin: 0; }
 .hero::after {
   z-index: -1;
   content: "";
-  background: radial-gradient(ellipse at 6% 49%, rgb(12 20 14 / 87%), rgb(12 20 14 / 46%) 64%, rgb(12 20 14 / 25%));
+  background:
+    radial-gradient(ellipse 74% 25% at left 51%, rgb(0 0 0 / 24%) 0 38%, rgb(0 0 0 / 18%) 65%, transparent 100%),
+    radial-gradient(ellipse 75% 10% at left 6%, rgb(0 0 0 / 20%) 0 45%, transparent 100%);
 }
 
 .hero__location, .section-label {
