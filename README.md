@@ -18,6 +18,6 @@ In this repository, open **Settings → Pages**, choose **Deploy from a branch**
 
 ## Media
 
-The public preview uses neutral placeholders at `assets/images/hero-poster.jpg` and `assets/images/beaver-dam.jpg` while the documentary footage and dam photograph await publication clearance.
+The hero serves the approved, muted H.264 edit at `assets/videos/beaver-hero.mp4`. Its still is `assets/images/hero-poster.jpg`, and the dam photograph is `assets/images/beaver-dam.jpg`. The original source video is kept with the local project.
 
-After clearance, replace these two files with the approved stills, provide descriptive alt text for the dam photograph, and put the optimised H.264 video at `assets/videos/beaver-hero.mp4`. Add `data-source="assets/videos/beaver-hero.mp4"` to the `#hero-video` element in `index.html` to enable playback. The illustration layers are in `assets/images/build-*.webp`, with their timing in `css/animation.css`. The Inter font licence is in `assets/fonts/OFL.txt`.
+The illustration layers are in `assets/images/build-*.webp`, with their timing in `css/animation.css`. The Inter font licence is in `assets/fonts/OFL.txt`.
