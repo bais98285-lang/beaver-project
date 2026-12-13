@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Build Like a Beaver — Animation Preview</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animation.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body class="animation-preview">
+  <main aria-label="Build Like a Beaver animation preview">
+    <figure class="build" data-build>
+        <img class="build__still" src="assets/images/build-still.webp" width="1050" height="733"
+          alt="Hand-drawn illustration of a hand adding a branch to a model beaver dam in a clear tank." loading="lazy">
+        <div class="build__layers" id="build-animation" aria-hidden="true">
+          <img class="build__scene" data-layer="scene" width="1050" height="733" alt="">
+          <img class="build__branch" data-layer="branch" width="1050" height="733" alt="">
+          <img class="build__hand" data-layer="hand" width="1050" height="733" alt="">
+          <img class="build__marks" data-layer="marks" width="1050" height="733" alt="">
+        </div>
+        <button class="motion-button build__motion" type="button" data-motion="build" aria-controls="build-animation" hidden>
+          <span class="motion-button__glyph" aria-hidden="true"></span>
+          <span class="sr-only">Pause illustration</span>
+        </button>
+      </figure>
+  </main>
+</body>
+</html>

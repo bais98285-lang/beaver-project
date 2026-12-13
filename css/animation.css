@@ -1,0 +1,82 @@
+.build {
+  position: relative;
+  margin: clamp(12px, 4vw, 30px) max(8px, calc(var(--gutter) - 24px)) 0;
+  isolation: isolate;
+}
+
+.build__still {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.build__layers {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.build__layers img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.build.is-animated .build__still { opacity: 0; }
+.build.is-animated .build__layers { visibility: visible; }
+
+.build__hand, .build__branch, .build__marks {
+  animation-duration: 5.5s;
+  animation-iteration-count: infinite;
+  animation-play-state: paused;
+}
+
+.build.is-playing .build__layers img { animation-play-state: running; }
+
+.build__hand { animation-name: hand; transform-origin: 66% 34%; }
+.build__branch { animation-name: branch; transform-origin: 66% 34%; }
+.build__marks { animation-name: marks; opacity: 0; }
+
+.build__motion {
+  right: 2px;
+  bottom: 1px;
+  color: var(--earth);
+}
+
+@keyframes hand {
+  0%, 9% {
+    transform: translate(49%, -45%) rotate(-3deg);
+    animation-timing-function: cubic-bezier(.46, .07, .33, 1);
+  }
+  33% {
+    transform: translate(0, 0);
+    animation-timing-function: cubic-bezier(.31, .15, .19, 1);
+  }
+  50% { transform: translate(-6%, 8.5%) rotate(4deg); }
+  55% {
+    transform: translate(-5.6%, 7.4%) rotate(3deg);
+    animation-timing-function: cubic-bezier(.46, .04, .73, .67);
+  }
+  81%, 100% { transform: translate(49%, -45%) rotate(-3deg); }
+}
+
+@keyframes branch {
+  0%, 9% {
+    transform: translate(49%, -45%) rotate(-3deg);
+    animation-timing-function: cubic-bezier(.46, .07, .33, 1);
+  }
+  33% {
+    transform: translate(0, 0);
+    animation-timing-function: cubic-bezier(.31, .15, .19, 1);
+  }
+  50% { transform: translate(-6%, 8.5%) rotate(4deg); }
+  56%, 92% { opacity: 1; transform: translate(-6.1%, 9.2%) rotate(5.5deg); }
+  100% { opacity: 0; transform: translate(-6.1%, 9.2%) rotate(5.5deg); }
+}
+
+@keyframes marks {
+  0%, 50%, 63%, 100% { opacity: 0; transform: translate(-2%, 8%); }
+  54% { opacity: .88; transform: translate(-2%, 7%); }
+}

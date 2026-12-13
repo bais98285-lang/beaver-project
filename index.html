@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#26382C">
+  <meta name="description" content="A public art experience in Trafalgar Square, inspired by beavers and built together.">
+  <title>Nature Builds Together</title>
+  <link rel="preload" href="assets/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/images/hero-poster.jpg" as="image">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animation.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <main class="site">
+    <header class="hero" aria-labelledby="project-title">
+      <img class="hero__poster" src="assets/images/hero-poster.jpg" alt="" width="780" height="1040" fetchpriority="high">
+      <video class="hero__video" id="hero-video" autoplay muted loop playsinline preload="none"
+        poster="assets/images/hero-poster.jpg"
+        aria-hidden="true" hidden></video>
+      <p class="hero__location">TRAFALGAR SQUARE, LONDON</p>
+      <div class="hero__title">
+        <h1 id="project-title">NATURE<br> BUILDS<br> TOGETHER.</h1>
+        <p>Inspired by beavers. Built together.</p>
+      </div>
+      <button class="motion-button hero__motion" type="button" data-motion="hero" aria-controls="hero-video" hidden>
+        <span class="motion-button__glyph" aria-hidden="true"></span>
+        <span class="sr-only">Pause background video</span>
+      </button>
+    </header>
+
+    <section class="experience" aria-labelledby="experience-title">
+      <div class="inset">
+        <p class="section-label">01 / THE EXPERIENCE</p>
+        <h2 class="section-title" id="experience-title">BUILD LIKE<br> A BEAVER.</h2>
+        <p class="experience__subtitle">One branch. One shared build.</p>
+      </div>
+
+      <figure class="build" data-build>
+        <img class="build__still" src="assets/images/build-still.webp" width="1050" height="733"
+          alt="Hand-drawn illustration of a hand adding a branch to a model beaver dam in a clear tank." loading="lazy">
+        <div class="build__layers" id="build-animation" aria-hidden="true">
+          <img class="build__scene" data-layer="scene" width="1050" height="733" alt="">
+          <img class="build__branch" data-layer="branch" width="1050" height="733" alt="">
+          <img class="build__hand" data-layer="hand" width="1050" height="733" alt="">
+          <img class="build__marks" data-layer="marks" width="1050" height="733" alt="">
+        </div>
+        <button class="motion-button build__motion" type="button" data-motion="build" aria-controls="build-animation" hidden>
+          <span class="motion-button__glyph" aria-hidden="true"></span>
+          <span class="sr-only">Pause illustration</span>
+        </button>
+      </figure>
+
+      <ol class="inset steps" role="list">
+        <li><span aria-hidden="true">01</span> TAKE A BRANCH</li>
+        <li><span aria-hidden="true">02</span> FIND A PLACE FOR IT</li>
+        <li><span aria-hidden="true">03</span> BUILD WITH OTHERS</li>
+      </ol>
+    </section>
+
+    <section class="world" aria-labelledby="world-title">
+      <div class="inset world__heading">
+        <p class="section-label">02 / OUR SHARED WORLD</p>
+        <h2 class="section-title" id="world-title">They build more<br> than dams.</h2>
+      </div>
+      <img class="world__photo" src="assets/images/beaver-dam.jpg" width="1500" height="996"
+        alt=""
+        loading="lazy" decoding="async">
+      <div class="inset world__text">
+        <p><strong>Beavers are nature’s engineers.</strong> Using branches, mud and stones, they build dams that slow the flow of water and create safe habitats for themselves.</p>
+        <p>But the impact of their work goes far beyond their own needs. Beaver dams help create wetlands, providing food and shelter for birds, fish, insects and many other species. Their actions remind us how deeply interconnected life in nature is.</p>
+        <hr>
+        <p><strong>Through this experience, we invite you to build like a beaver.</strong> Each branch you add may seem small, but together, these individual contributions become something greater. Every participant becomes part of a shared creation.</p>
+        <p>Like beavers, humans have the power to shape the environment around us. Our actions can either destroy habitats or help protect and restore them.</p>
+        <p><strong>We are not separate from nature. We are part of it.</strong> By rethinking how we interact with our surroundings, we can help create a world where humans and other species thrive together.</p>
+        <p class="world__closing">One shared world.<br> A future we build together.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
