@@ -57,6 +57,17 @@ h1, h2, p, figure { margin: 0; }
 .hero__video { z-index: -2; opacity: 0; }
 .hero__video.is-ready { opacity: 1; }
 
+.hero::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 74% 25% at left 51%, rgb(0 0 0 / 19%) 0 44%, rgb(0 0 0 / 14%) 66%, transparent 100%),
+    radial-gradient(ellipse 75% 10% at left 6%, rgb(0 0 0 / 19%) 0 45%, transparent 100%);
+}
+
 .hero__location, .section-label {
   font-size: .6875rem;
   font-weight: 500;
